@@ -12,10 +12,10 @@ const metadataBase = new URL(deploymentHost ? `https://${deploymentHost}` : 'htt
 
 export const metadata: Metadata = {
   metadataBase,
-  applicationName: 'Publix',
-  title: { default: 'Publix — Search the digital world', template: '%s | Publix' },
-  description: 'Search and explore the digital world with Publix. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
-  keywords: ['Publix', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
+  applicationName: 'Neogle',
+  title: { default: 'Neogle — Search the digital world', template: '%s | Neogle' },
+  description: 'Search and explore the digital world with Neogle. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
+  keywords: ['Neogle', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
   robots: {
     index: true,
@@ -28,19 +28,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Publix',
-    title: 'Publix — Search the digital world',
-    description: 'Search and explore technology, science, news, images, videos, and useful websites with Publix.',
-    images: [{ url: '/publix-og.png', width: 1200, height: 630, alt: 'Publix digital-world search and discovery' }],
+    siteName: 'Neogle',
+    title: 'Neogle — Search the digital world',
+    description: 'Search and explore technology, science, news, images, videos, and useful websites with Neogle.',
+    images: [{ url: '/neogle-og.png', width: 1200, height: 630, alt: 'Neogle digital-world search and discovery' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Publix — Search the digital world',
-    description: 'Search and explore the digital world with Publix.',
-    images: ['/publix-og.png'],
+    title: 'Neogle — Search the digital world',
+    description: 'Search and explore the digital world with Neogle.',
+    images: ['/neogle-og.png'],
   },
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Publix' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Neogle' },
   formatDetection: { telephone: false },
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }
