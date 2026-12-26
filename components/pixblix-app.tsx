@@ -5,14 +5,14 @@ import useSWR from 'swr'
 import useSWRMutation from 'swr/mutation'
 import { useSearchParams } from 'next/navigation'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, AudioLines, BrainCircuit, Check, Clock3, Flame, Focus, Globe2, History, Image as ImageIcon, Mic, Moon, Newspaper, Play, Search, Settings2, ShieldCheck, Sparkles, Sun, X } from 'lucide-react'
-import { PixblixLogo } from '@/components/pixblix-logo'
+import { NeogleLogo } from '@/components/pixblix-logo'
 import { HomeCommandCenter, quickLaunchApps } from '@/components/widgets/home-command-center'
 import type { SearchResponse, SearchTab } from '@/types/search'
 import { LANGUAGE_OPTIONS, messages, type LanguageCode } from '@/lib/localization'
 import { AccountAccess } from '@/components/account-access'
 import { InAppBrowser, normalizeWebUrl, openExternalWebUrl } from '@/components/in-app-browser'
 import { NeuralIdModal, type NeuralProfile } from '@/components/neural-id'
-import PixblixGames from '@/components/pixblix-games'
+import NeogleGames from '@/components/pixblix-games'
 
 const trending = ['AI Processors', 'Space Exploration', 'Quantum Computing', 'Global Tech News']
 const externalAccountDomains = ['google.com', 'youtube.com', 'chatgpt.com', 'openai.com', 'github.com', 'play.google.com', 'apps.apple.com', 'f-droid.org']
@@ -21,7 +21,7 @@ const fetcher = async (url: string): Promise<SearchResponse> => { const response
 function readHistory() { try { return JSON.parse(localStorage.getItem('pixblix-history') || '[]') as string[] } catch { return [] } }
 function saveQuery(query: string) { try { const next = [query, ...readHistory().filter((item) => item.toLowerCase() !== query.toLowerCase())].slice(0, 8); localStorage.setItem('pixblix-history', JSON.stringify(next)) } catch { /* Browser storage may be disabled. */ } }
 
-export default function PixblixApp() {
+export default function NeogleApp() {
   const params = useSearchParams()
   const queryParam = params.get('q')?.trim() || ''
   const tabParam = (params.get('tab') || 'web') as SearchTab
@@ -179,14 +179,14 @@ export default function PixblixApp() {
   return <main className="app-shell">
     <header className={`site-header ${resultMode ? 'results-header' : ''}`}>
       {resultMode ? <div className="results-head-inner">
-        <PixblixLogo compact />
+        <NeogleLogo compact />
         <div className="search-wrap results-search"><SearchForm value={value} setValue={setValue} search={search} searchTab={activeTab} inputRef={inputRef} suggestions={suggestions} suggestionsOpen={suggestionsOpen} setSuggestionsOpen={setSuggestionsOpen} startVoice={startVoice} placeholder={copy.searchPlaceholder}/></div>
         <div className="result-actions"><a className="nav-link" href="/games">Games</a><a className="nav-link" href="/downloads">Downloads</a><LanguagePicker language={language} label={copy.language} onChange={changeLanguage}/><button className="icon-button" aria-label="Open quick actions" onClick={() => setCommandPaletteOpen(true)}><Sparkles size={17}/></button><button className={`icon-button ${ghostMode ? 'privacy-on' : ''}`} aria-label="Toggle Ghost Privacy Shield" aria-pressed={ghostMode} onClick={() => setGhostMode(!ghostMode)}><ShieldCheck size={17}/></button><button className="icon-button" aria-label="Instant Burn local data" onClick={() => void burnLocalData()}><Flame size={17}/></button><button className="icon-button" aria-label="Search history" onClick={() => { setHistory(readHistory()); setHistoryOpen(true) }}><History size={17}/></button><button className="icon-button" aria-label={copy.settings} onClick={() => setSettingsOpen(true)}><Settings2 size={17}/></button><AccountAccess profile={profile} onClick={() => setProfileModalOpen(true)}/><button className="icon-button" aria-label="Toggle color theme" onClick={switchTheme}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button></div>
       </div> : <><div className={`system-status ${isOnline ? "network-online" : "network-offline"}`}><span className="status-dot"/> PUBLIX CORE v1.0 <span aria-hidden="true">•</span> {isOnline ? "ONLINE" : "OFFLINE"}</div><nav className="nav-actions" aria-label="Quick links"><a className="nav-link" href="/games">Games</a><a className="nav-link" href="/downloads">Downloads</a><LanguagePicker language={language} label={copy.language} onChange={changeLanguage}/><button className="nav-link" onClick={() => search(value || 'AI art', 'image')}>{copy.images}</button><button className="nav-link" onClick={() => search(value || 'Global technology news', 'news')}>{copy.news}</button><button className="nav-link" onClick={() => search(value || 'Technology documentaries', 'video')}>{copy.videos}</button><button className="icon-button" aria-label={copy.quickActions} onClick={() => setCommandPaletteOpen(true)}><Sparkles size={17}/></button><button className={`icon-button ${ghostMode ? 'privacy-on' : ''}`} aria-label="Toggle Ghost Privacy Shield" aria-pressed={ghostMode} onClick={() => setGhostMode(!ghostMode)}><ShieldCheck size={17}/></button><button className="icon-button" aria-label="Instant Burn local data" onClick={() => void burnLocalData()}><Flame size={17}/></button><button className="icon-button" aria-label="Toggle focus mode" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}><Focus size={17}/></button><button className="icon-button" aria-label={copy.settings} onClick={() => setSettingsOpen(true)}><Settings2 size={17}/></button><button className="icon-button" aria-label="Search history" onClick={() => { setHistory(readHistory()); setHistoryOpen(true) }}><History size={17}/></button><AccountAccess profile={profile} onClick={() => setProfileModalOpen(true)}/><button className="icon-button" aria-label="Toggle color theme" onClick={switchTheme}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button></nav></>}
     </header>
 
     {!resultMode ? <><section className={`hero ${focusMode ? 'focus-mode' : ''}`} aria-labelledby="hero-title">
-      <div className="hero-logo"><PixblixLogo/></div>
+      <div className="hero-logo"><NeogleLogo/></div>
       <div className="hero-kicker"><span className="status-dot"/> {copy.heroLabel}</div>
       <h1 className="hero-title" id="hero-title">{copy.heroLead} <span>{copy.heroAccent}</span></h1>
       <p className="hero-copy">{copy.heroCopy}</p>
@@ -203,7 +203,7 @@ export default function PixblixApp() {
       {data && !isLoading && <SearchResults data={data} tab={activeTab} query={queryParam} start={resultStart} onOpen={openInApp} />}
     </section>}
 
-    {!isOnline && <section className="offline-games-panel" aria-live="polite"><div className="offline-games-notice"><strong>You're offline — play Neogle games</strong><p>These built-in games work without an internet connection.</p></div><PixblixGames /></section>}
+    {!isOnline && <section className="offline-games-panel" aria-live="polite"><div className="offline-games-notice"><strong>You're offline — play Neogle games</strong><p>These built-in games work without an internet connection.</p></div><NeogleGames /></section>}
 
     <footer className="page-footer"><div className="footer-links"><span>© 2026 Neogle</span><button className="text-button" onClick={() => window.alert(copy.heroCopy)}>{copy.about}</button><button className="text-button" onClick={() => window.alert(copy.historyHelp)}>{copy.privacyLink}</button><button className="text-button" onClick={() => setSettingsOpen(true)}>{copy.settings}</button><button className="text-button" onClick={install}><ArrowDownToLine size={13} style={{display:'inline',verticalAlign:'middle',marginRight:5}}/>{copy.install}</button></div>{demoVisible && data?.demo && <div className="demo-pill"><span className="status-dot" style={{background:'var(--gold)',boxShadow:'none'}}/> Demo search results <button aria-label="Dismiss demo notice" onClick={() => setDemoVisible(false)}><X size={12}/></button></div>}</footer>
 
