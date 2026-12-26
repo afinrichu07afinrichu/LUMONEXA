@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import PublixApp from '@/components/pixblix-app'
+import LumonexaApp from '@/components/pixblix-app'
 
 export const metadata: Metadata = {
   title: 'Search results',
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function SearchPage() {
-  return <Suspense fallback={<main className="app-shell" aria-label="Loading search results" />}><PublixApp /></Suspense>
+  return <Suspense fallback={<main className="app-shell" aria-label="Loading search results" />}><LumonexaApp /></Suspense>
 }
