@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SearchTab, SearchResult } from '@/types/search'
 
 const allowedTypes = new Set<SearchTab>(['web', 'app', 'image', 'news', 'video', 'place'])
-const headers = { 'User-Agent': 'Publix/1.0 (public multi-source search)' }
+const headers = { 'User-Agent': 'Neogle/1.0 (public multi-source search)' }
 const json = async <T,>(url: string): Promise<T | null> => {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers, next: { revalidate: 300 } })
@@ -308,7 +308,7 @@ export async function GET(request: NextRequest) {
     const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
     answer = overviewText
       ? overviewText.slice(0, 900)
-      : `Publix could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
+      : `Neogle could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
     answerSource = safeLink(summary?.content_urls?.desktop?.page || (rows[0]?.pageid ? `https://en.wikipedia.org/?curid=${rows[0].pageid}` : '') || duck?.AbstractURL)
     total = String(results.length)
   }
