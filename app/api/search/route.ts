@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SearchTab, SearchResult } from '@/types/search'
 
 const allowedTypes = new Set<SearchTab>(['web', 'app', 'image', 'news', 'video', 'place'])
-const headers = { 'User-Agent': 'Pixblix/1.0 (public multi-source search)' }
+const headers = { 'User-Agent': 'Publix/1.0 (public multi-source search)' }
 const json = async <T,>(url: string): Promise<T | null> => {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers, next: { revalidate: 300 } })
