@@ -4,7 +4,7 @@ const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'pixblix.ver
 const baseUrl = `https://${productionHost}`
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updatedAt = new Date('2026-12-26T00:00:00.000Z')
+  const updatedAt = new Date()
   return [
     { url: baseUrl, lastModified: updatedAt, changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/games`, lastModified: updatedAt, changeFrequency: 'weekly', priority: 0.8 },
