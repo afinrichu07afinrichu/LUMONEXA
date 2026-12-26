@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import NeogleGames from '@/components/pixblix-games'
+import LumonexaGames from '@/components/pixblix-games'
 import '@/app/games/games.css'
 
 export const metadata: Metadata = {
   title: 'Games',
-  description: 'Explore built-in games and playable driving prototypes in Neogle.',
+  description: 'Explore built-in games and playable driving prototypes in Lumonexa.',
   alternates: { canonical: '/games' },
 }
 
@@ -18,6 +18,6 @@ export default function GamesPage(){
       <div><span>PLAYABLE 2D PROTOTYPE</span><strong>🏎️ Ultimate Highway Racing</strong><small>Perspective racing · Offline single player</small></div>
       <a href="/games/racing">PLAY RACING →</a>
     </div>
-    <NeogleGames/>
+    <LumonexaGames/>
   </>
 }
