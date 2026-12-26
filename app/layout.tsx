@@ -12,10 +12,10 @@ const metadataBase = new URL(deploymentHost ? `https://${deploymentHost}` : 'htt
 
 export const metadata: Metadata = {
   metadataBase,
-  applicationName: 'Neogle',
-  title: { default: 'Neogle — Search the digital world', template: '%s | Neogle' },
-  description: 'Search and explore the digital world with Neogle. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
-  keywords: ['Neogle', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
+  applicationName: 'Lumonexa',
+  title: { default: 'Lumonexa — Search the digital world', template: '%s | Lumonexa' },
+  description: 'Search and explore the digital world with Lumonexa. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
+  keywords: ['Lumonexa', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
   robots: {
     index: true,
@@ -28,19 +28,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Neogle',
-    title: 'Neogle — Search the digital world',
-    description: 'Search and explore technology, science, news, images, videos, and useful websites with Neogle.',
-    images: [{ url: '/publix-og.png', width: 1200, height: 630, alt: 'Neogle digital-world search and discovery' }],
+    siteName: 'Lumonexa',
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore technology, science, news, images, videos, and useful websites with Lumonexa.',
+    images: [{ url: '/publix-og.png', width: 1200, height: 630, alt: 'Lumonexa digital-world search and discovery' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Neogle — Search the digital world',
-    description: 'Search and explore the digital world with Neogle.',
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore the digital world with Lumonexa.',
     images: ['/publix-og.png'],
   },
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Neogle' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Lumonexa' },
   formatDetection: { telephone: false },
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }
