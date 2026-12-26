@@ -130,7 +130,7 @@ export default function LumonexaRacing(){
   useEffect(()=>{const id=window.setInterval(()=>setDistance(Math.floor(stateRef.current.distance)),180);return()=>window.clearInterval(id)},[])
 
   return <main className="app-shell racing-page">
-    <header className="site-header"><a className="nav-link" href="/games">← All games</a><strong>PUBLIX RACING</strong><a className="nav-link" href="/">Home</a></header>
+    <header className="site-header"><a className="nav-link" href="/games">← All games</a><strong>LUMONEXA RACING</strong><a className="nav-link" href="/">Home</a></header>
     <section className="racing-wrap">
       <p className="games-kicker">OFFLINE ARCADE · SINGLE PLAYER</p>
       <h1>Ultimate Highway Racing</h1>
