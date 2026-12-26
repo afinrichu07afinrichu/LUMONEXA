@@ -7,8 +7,8 @@ import ServiceWorkerRegister from '@/components/service-worker-register'
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
-const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-const metadataBase = new URL(deploymentHost ? `https://${deploymentHost}` : 'http://localhost:3000')
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'pixblix.vercel.app'
+const metadataBase = new URL(`https://${productionHost}`)
 
 export const metadata: Metadata = {
   metadataBase,
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     siteName: 'Lumonexa',
     title: 'Lumonexa — Search the digital world',
     description: 'Search and explore technology, science, news, images, videos, and useful websites with Lumonexa.',
-    images: [{ url: '/publix-og.png', width: 1200, height: 630, alt: 'Lumonexa digital-world search and discovery' }],
+    images: [{ url: '/icon-512.png', width: 1200, height: 630, alt: 'Lumonexa digital-world search and discovery' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Lumonexa — Search the digital world',
     description: 'Search and explore the digital world with Lumonexa.',
-    images: ['/publix-og.png'],
+    images: ['/icon-512.png'],
   },
   manifest: '/manifest.json',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Lumonexa' },
