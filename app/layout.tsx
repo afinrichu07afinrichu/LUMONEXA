@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   description: 'Search and explore the digital world with Publix. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
   keywords: ['Publix', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
-  alternates: metadataBase ? { canonical: '/' } : undefined,
   robots: {
     index: true,
     follow: true,
@@ -32,7 +31,6 @@ export const metadata: Metadata = {
     siteName: 'Publix',
     title: 'Publix — Search the digital world',
     description: 'Search and explore technology, science, news, images, videos, and useful websites with Publix.',
-    url: metadataBase ? '/' : undefined,
     images: [{ url: '/publix-og.png', width: 1200, height: 630, alt: 'Publix digital-world search and discovery' }],
   },
   twitter: {
