@@ -294,8 +294,11 @@ export async function GET(request: NextRequest) {
     const summaryResults = title && summary?.content_urls?.desktop?.page ? [{ title, link: safeLink(summary.content_urls.desktop.page), displayLink: 'en.wikipedia.org', snippet: excerpt.slice(0, 360), source: 'Wikipedia', image: safeLink(summary.originalimage?.source), thumbnail: safeLink(summary.thumbnail?.source) }] : []
     const related = Array.isArray(duck?.RelatedTopics) ? duck.RelatedTopics.flatMap((item) => item.Text && item.FirstURL ? [{ title: item.Text.split(' - ')[0].slice(0, 100), link: safeLink(item.FirstURL), displayLink: host(item.FirstURL), snippet: item.Text.slice(0, 300), source: 'DuckDuckGo' }] : []) : []
     results = rankResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query).slice(0, 40)
-    answer = excerpt ? excerpt.slice(0, 900) : results.length ? `Found public references across ${new Set(results.map((item) => item.source).filter(Boolean)).size} source collections for “${query}”. Open a result to read the original source.` : `No matching public reference was found for “${query}”. Try a shorter or more specific search.`
-    answerSource = safeLink(summary?.content_urls?.desktop?.page || duck?.AbstractURL)
+    const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
+    answer = overviewText
+      ? overviewText.slice(0, 900)
+      : `Publix could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
+    answerSource = safeLink(summary?.content_urls?.desktop?.page || (rows[0]?.pageid ? `https://en.wikipedia.org/?curid=${rows[0].pageid}` : '') || duck?.AbstractURL)
     total = String(results.length)
   }
 
