@@ -1,4 +1,4 @@
-import PixblixGames from '@/components/pixblix-games'
+import PublixGames from '@/components/pixblix-games'
 import '@/app/games/games.css'
 
 export default function GamesPage(){
@@ -11,6 +11,6 @@ export default function GamesPage(){
       <div><span>PLAYABLE 2D PROTOTYPE</span><strong>🏎️ Ultimate Highway Racing</strong><small>Perspective racing · Offline single player</small></div>
       <a href="/games/racing">PLAY RACING →</a>
     </div>
-    <PixblixGames/>
+    <PublixGames/>
   </>
 }
