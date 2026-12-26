@@ -33,7 +33,7 @@ export function AccountPanel({ name, email, language }: { name: string; email: s
 
   return (
     <section className="account-card account-profile" aria-labelledby="account-title">
-      <div className="account-mark" aria-hidden="true">P</div>
+      <div className="account-mark" aria-hidden="true">N</div>
       <p className="account-eyebrow">PUBLIX ACCOUNT</p>
       <h1 id="account-title">{copy.profileTitle}</h1>
       <p className="account-description">{copy.accountReady}</p>
