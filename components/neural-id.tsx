@@ -44,7 +44,7 @@ export function NeuralIdModal({ initialProfile, onSave, onGuest, onClose }: {
       <section className="neural-id-modal" role="dialog" aria-modal="true" aria-labelledby="neural-id-title">
         {onClose && <button className="neural-id-close" type="button" aria-label="Close profile editor" onClick={onClose}><X size={18}/></button>}
         <div className="neural-id-symbol" aria-hidden="true"><UserRound size={22}/></div>
-        <p className="neural-id-eyebrow">PUBLIX · LOCAL PROFILE</p>
+        <p className="neural-id-eyebrow">LUMONEXA · LOCAL PROFILE</p>
         <h2 id="neural-id-title">{initialProfile ? 'Your Neural ID' : 'Create your Neural ID'}</h2>
         <p className="neural-id-description">Personalize Lumonexa on this browser. No Google sign-in, client ID, or password required.</p>
         <form onSubmit={submit}>
