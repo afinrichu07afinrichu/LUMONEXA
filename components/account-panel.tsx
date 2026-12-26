@@ -45,7 +45,7 @@ export function AccountPanel({ name, email, language }: { name: string; email: s
       <button className="account-submit account-signout" type="button" onClick={handleSignOut} disabled={loading}>
         {loading ? copy.pleaseWait : copy.signOut}
       </button>
-      <Link className="account-back" href="/">{copy.backToNeogle}</Link>
+      <Link className="account-back" href="/">{copy.backToLumonexa}</Link>
     </section>
   )
 }
