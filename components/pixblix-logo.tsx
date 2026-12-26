@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export function PixblixLogo({ compact = false, onClick }: { compact?: boolean; onClick?: () => void }) {
+export function NeogleLogo({ compact = false, onClick }: { compact?: boolean; onClick?: () => void }) {
   return (
     <Link href="/" onClick={onClick} aria-label="Neogle home" className="brand-mark">
       <svg className={compact ? 'compact-logo' : undefined} viewBox={compact ? '0 0 48 48' : '0 0 250 64'} role="img" aria-label="Neogle">
