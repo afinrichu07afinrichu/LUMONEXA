@@ -12,8 +12,8 @@ export function AccountAccess({ profile, onClick }: { profile: NeuralProfile | n
     <button
       type="button"
       className="account-access"
-      aria-label={name ? `Open Publix Neural ID for ${name}` : 'Open Publix Neural ID'}
-      title={name || 'Publix Neural ID'}
+      aria-label={name ? `Open Neogle Neural ID for ${name}` : 'Open Neogle Neural ID'}
+      title={name || 'Neogle Neural ID'}
       onClick={onClick}
     >
       {initials ? <span className={`account-avatar tone-${color}`} aria-hidden="true">{initials}</span> : <UserRound size={17} aria-hidden="true"/>}
