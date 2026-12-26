@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'lumonexa.vercel.app'
+const productionHost = 'lumonexa.vercel.app'
 
 export default function robots(): MetadataRoute.Robots {
   return {
