@@ -42,7 +42,7 @@ export function AccountForm({ language }: { language: LanguageCode }) {
 
   return (
     <section className="account-card" aria-labelledby="account-title">
-      <div className="account-mark" aria-hidden="true">P</div>
+      <div className="account-mark" aria-hidden="true">N</div>
       <p className="account-eyebrow">PUBLIX ACCOUNT</p>
       <h1 id="account-title">{isSignUp ? copy.createTitle : copy.signInTitle}</h1>
       <p className="account-description">{copy.description}</p>
