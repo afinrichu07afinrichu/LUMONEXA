@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 type Traffic = { lane:number; depth:number; speed:number; hue:number }
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v))
 
-export default function PublixRacing(){
+export default function NeogleRacing(){
   const canvasRef=useRef<HTMLCanvasElement>(null)
   const frameRef=useRef(0)
   const stateRef=useRef({lane:1,traffic:[] as Traffic[],distance:0,speed:0.62,alive:false,last:0,spawn:0})
