@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Publix - Digital World Search",
-  "short_name": "Publix",
-  "description": "Explore the digital world with Publix.",
+  "name": "Neogle - Digital World Search",
+  "short_name": "Neogle",
+  "description": "Explore the digital world with Neogle.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
