@@ -308,7 +308,7 @@ export async function GET(request: NextRequest) {
     const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
     answer = overviewText
       ? overviewText.slice(0, 900)
-      : `Neogle could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
+      : `Lumonexa could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
     answerSource = safeLink(summary?.content_urls?.desktop?.page || (rows[0]?.pageid ? `https://en.wikipedia.org/?curid=${rows[0].pageid}` : '') || duck?.AbstractURL)
     total = String(results.length)
   }
