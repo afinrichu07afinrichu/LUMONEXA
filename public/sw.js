@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neogle-shell-v14'
+const CACHE_NAME = 'lumonexa-shell-v14'
 const CORE_ROUTES = ['/', '/games', '/search']
 const APP_SHELL = [...CORE_ROUTES, '/downloads', '/manifest.json', '/icon.svg', '/icon-192.png', '/icon-512.png']
 
@@ -37,7 +37,7 @@ self.addEventListener('install', (event) => {
       }),
     ])
     const failedAssets = assetResults.filter((result) => result.status === 'rejected').length
-    if (failedAssets) console.warn(`Neogle offline cache: ${failedAssets} asset(s) could not be cached.`)
+    if (failedAssets) console.warn(`Lumonexa offline cache: ${failedAssets} asset(s) could not be cached.`)
     await self.skipWaiting()
   })())
 })
@@ -46,7 +46,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys()
     await Promise.all(keys
-      .filter((key) => (key.startsWith('pixblix-') || key.startsWith('publix-') || key.startsWith('neogle-')) && key !== CACHE_NAME)
+      .filter((key) => (key.startsWith('pixblix-') || key.startsWith('publix-') || key.startsWith('lumonexa-')) && key !== CACHE_NAME)
       .map((key) => caches.delete(key)))
     await self.clients.claim()
   })())
