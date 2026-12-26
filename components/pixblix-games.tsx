@@ -161,7 +161,7 @@ export default function LumonexaGames(){
  }
 
  return <div className="app-shell games-page">
-  <header className="site-header"><a className="nav-link" href="/">← Lumonexa Home</a><strong>PUBLIX GAMES</strong><a className="nav-link" href="/downloads">Downloads</a></header>
+  <header className="site-header"><a className="nav-link" href="/">← Lumonexa Home</a><strong>LUMONEXA GAMES</strong><a className="nav-link" href="/downloads">Downloads</a></header>
   <section className="games-wrap">
    <p className="games-kicker">PLAY ANYTIME · OFFLINE READY</p><h1>Ultimate Games</h1>
    <p className="games-lead">10 built-in games. No separate game downloads or external accounts needed. Open this page while online once so your browser can cache it for offline play.</p>
