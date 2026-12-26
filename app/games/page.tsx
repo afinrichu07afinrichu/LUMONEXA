@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import PublixGames from '@/components/pixblix-games'
 import '@/app/games/games.css'
+
+export const metadata: Metadata = {
+  title: 'Games',
+  description: 'Explore built-in games and playable driving prototypes in Publix.',
+  alternates: { canonical: '/games' },
+}
 
 export default function GamesPage(){
   return <>
