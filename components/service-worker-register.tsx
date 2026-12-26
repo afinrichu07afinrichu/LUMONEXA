@@ -18,7 +18,7 @@ export default function ServiceWorkerRegister() {
           await registration.update().catch(() => undefined)
         }
       } catch (error) {
-        console.error('Publix service worker registration failed:', error)
+        console.error('Neogle service worker registration failed:', error)
       }
     }
 
