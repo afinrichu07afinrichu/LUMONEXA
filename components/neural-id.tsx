@@ -46,7 +46,7 @@ export function NeuralIdModal({ initialProfile, onSave, onGuest, onClose }: {
         <div className="neural-id-symbol" aria-hidden="true"><UserRound size={22}/></div>
         <p className="neural-id-eyebrow">PUBLIX · LOCAL PROFILE</p>
         <h2 id="neural-id-title">{initialProfile ? 'Your Neural ID' : 'Create your Neural ID'}</h2>
-        <p className="neural-id-description">Personalize Neogle on this browser. No Google sign-in, client ID, or password required.</p>
+        <p className="neural-id-description">Personalize Lumonexa on this browser. No Google sign-in, client ID, or password required.</p>
         <form onSubmit={submit}>
           <label className="neural-id-field">Name<input value={name} onChange={(event) => { setName(event.target.value); setError('') }} autoComplete="name" maxLength={32} required placeholder="How should we address you?"/></label>
           <label className="neural-id-field">Email <span>(optional)</span><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" maxLength={254} placeholder="you@example.com"/></label>
