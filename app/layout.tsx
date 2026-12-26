@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   description: 'Search and explore the digital world with Lumonexa. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
   keywords: ['Lumonexa', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
+  alternates: {
+    canonical: '/',
+  },
   robots: {
     index: true,
     follow: true,
