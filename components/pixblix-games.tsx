@@ -33,7 +33,7 @@ function slide(source:number[], direction:string) {
  return {tiles:out,changed}
 }
 
-export default function PixblixGames(){
+export default function PublixGames(){
  const [selected,setSelected]=useState<GameId|null>(null), [players,setPlayers]=useState(2), [turn,setTurn]=useState(0), [scores,setScores]=useState(Array(6).fill(0)), [round,setRound]=useState(1), [message,setMessage]=useState('Choose a game to begin.')
  const [tic,setTic]=useState(Array(9).fill(''))
  const [ticFinished,setTicFinished]=useState(false)
@@ -161,7 +161,7 @@ export default function PixblixGames(){
  }
 
  return <div className="app-shell games-page">
-  <header className="site-header"><a className="nav-link" href="/">← Pixblix Home</a><strong>PIXBLIX GAMES</strong><a className="nav-link" href="/downloads">Downloads</a></header>
+  <header className="site-header"><a className="nav-link" href="/">← Publix Home</a><strong>PUBLIX GAMES</strong><a className="nav-link" href="/downloads">Downloads</a></header>
   <section className="games-wrap">
    <p className="games-kicker">PLAY ANYTIME · OFFLINE READY</p><h1>Ultimate Games</h1>
    <p className="games-lead">10 built-in games. No separate game downloads or external accounts needed. Open this page while online once so your browser can cache it for offline play.</p>
@@ -183,7 +183,7 @@ export default function PixblixGames(){
     {selected==='dots'&&<div className="dots-game"><div className="dots-board" aria-label="Dots and Boxes board">{Array.from({length:25},(_,cell)=>{const r=Math.floor(cell/5),col=cell%5;if(r%2===0&&col%2===0)return <span className="dot" key={cell}/>;if(r%2===0&&col%2===1){const edge=(r/2)*2+(col-1)/2;const used=edges[edge];return <button key={cell} className={'dot-edge horizontal '+(used?'edge-used':'')} aria-label={'Draw horizontal edge '+(edge+1)} disabled={used} onClick={()=>drawEdge(edge)}>{used?'━':''}</button>}if(r%2===1&&col%2===0){const edge=6+Math.floor(r/2)*3+col/2;const used=edges[edge];return <button key={cell} className={'dot-edge vertical '+(used?'edge-used':'')} aria-label={'Draw vertical edge '+(edge-5)} disabled={used} onClick={()=>drawEdge(edge)}>{used?'┃':''}</button>}const box=Math.floor(r/2)*2+Math.floor(col/2),owner=boxes[box];return <div key={cell} className={'box-cell '+(owner===1?'box-player-one':owner===2?'box-player-two':'')}>{owner?'P'+owner:''}</div>})}</div><p className="game-help">Tap a line between dots to draw it. Complete a box to score and keep your turn.</p></div>}
     <div className="choice-row"><button onClick={()=>selected&&start(selected)}>Restart</button><button onClick={()=>setSelected(null)}>Exit game</button></div>
    </section>}
-   <p className="games-footnote">Games run inside Pixblix with no external game downloads. Offline access is available after this page and its assets have been cached while online. The three 6-player games use pass-and-play on one device, not online matchmaking.</p>
+   <p className="games-footnote">Games run inside Publix with no external game downloads. Offline access is available after this page and its assets have been cached while online. The three 6-player games use pass-and-play on one device, not online matchmaking.</p>
   </section>
  </div>
 }
