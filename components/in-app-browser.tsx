@@ -77,7 +77,7 @@ export function InAppBrowser({ url, onClose }: { url: string; onClose: () => voi
     <div className="in-app-browser-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <section className="in-app-browser" role="dialog" aria-modal="true" aria-labelledby="browser-title">
         <header className="browser-toolbar">
-          <div className="browser-brand"><span className="browser-brand-mark" aria-hidden="true">P</span><div><h2 id="browser-title">Neogle Web</h2><span>Sandboxed in-app view</span></div></div>
+          <div className="browser-brand"><span className="browser-brand-mark" aria-hidden="true">P</span><div><h2 id="browser-title">Lumonexa Web</h2><span>Sandboxed in-app view</span></div></div>
           <button className="browser-close" type="button" aria-label="Close browser" onClick={onClose}><X size={19}/></button>
           <div className="browser-controls">
             <button className="browser-icon-button" type="button" aria-label="Go back" title="Go back" onClick={goBack}><ArrowLeft size={17}/></button>
