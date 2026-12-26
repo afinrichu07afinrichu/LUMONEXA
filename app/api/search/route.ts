@@ -47,6 +47,17 @@ const normalizeLink = (value: string) => {
   } catch { return value }
 }
 const unique = (items: SearchResult[]) => items.filter((item, index) => item.link && items.findIndex((other) => normalizeLink(other.link) === normalizeLink(item.link)) === index)
+const relevantResults = (items: SearchResult[], query: string) => {
+  const stopWords = new Set(['a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'in', 'is', 'it', 'of', 'on', 'or', 'the', 'to', 'what', 'when', 'where', 'which', 'who', 'why', 'with'])
+  const terms = query.toLowerCase().split(/\\s+/).map((term) => term.replace(/[^\\p{L}\\p{N}]/gu, '')).filter((term) => term.length >= 2 && !stopWords.has(term))
+  if (!terms.length) return items
+  return items.filter((item) => {
+    const title = item.title.toLowerCase()
+    const searchable = `${title} ${item.snippet.toLowerCase()}`
+    const matches = terms.filter((term) => searchable.includes(term)).length
+    return title.includes(query.toLowerCase()) || matches >= Math.ceil(terms.length / 2)
+  })
+}
 const rankResults = (items: SearchResult[], query: string) => {
   const normalizedQuery = query.toLowerCase().trim()
   const terms = normalizedQuery.split(' ').filter((term) => term.length > 1)
@@ -293,7 +304,7 @@ export async function GET(request: NextRequest) {
     const excerpt = summary?.extract || duck?.AbstractText || ''
     const summaryResults = title && summary?.content_urls?.desktop?.page ? [{ title, link: safeLink(summary.content_urls.desktop.page), displayLink: 'en.wikipedia.org', snippet: excerpt.slice(0, 360), source: 'Wikipedia', image: safeLink(summary.originalimage?.source), thumbnail: safeLink(summary.thumbnail?.source) }] : []
     const related = Array.isArray(duck?.RelatedTopics) ? duck.RelatedTopics.flatMap((item) => item.Text && item.FirstURL ? [{ title: item.Text.split(' - ')[0].slice(0, 100), link: safeLink(item.FirstURL), displayLink: host(item.FirstURL), snippet: item.Text.slice(0, 300), source: 'DuckDuckGo' }] : []) : []
-    results = rankResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query).slice(0, 40)
+    results = rankResults(relevantResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query), query).slice(0, 40)
     const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
     answer = overviewText
       ? overviewText.slice(0, 900)
