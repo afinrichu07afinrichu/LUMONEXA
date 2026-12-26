@@ -7,7 +7,7 @@ import ServiceWorkerRegister from '@/components/service-worker-register'
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'lumonexa.vercel.app'
+const productionHost = 'lumonexa.vercel.app'
 const metadataBase = new URL(`https://${productionHost}`)
 
 export const metadata: Metadata = {
