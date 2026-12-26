@@ -3,7 +3,7 @@ import Pixblix3DEngine from '@/components/pixblix-3d-engine'
 
 export const metadata: Metadata = {
   title: 'Neon Highway 3D',
-  description: 'Play the Publix WebGL 3D driving prototype offline in single-player mode.',
+  description: 'Play the Neogle WebGL 3D driving prototype offline in single-player mode.',
   robots: { index: true, follow: true },
   alternates: { canonical: '/games/engine' },
 }
