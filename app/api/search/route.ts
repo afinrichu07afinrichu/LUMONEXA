@@ -304,7 +304,22 @@ export async function GET(request: NextRequest) {
     const excerpt = summary?.extract || duck?.AbstractText || ''
     const summaryResults = title && summary?.content_urls?.desktop?.page ? [{ title, link: safeLink(summary.content_urls.desktop.page), displayLink: 'en.wikipedia.org', snippet: excerpt.slice(0, 360), source: 'Wikipedia', image: safeLink(summary.originalimage?.source), thumbnail: safeLink(summary.thumbnail?.source) }] : []
     const related = Array.isArray(duck?.RelatedTopics) ? duck.RelatedTopics.flatMap((item) => item.Text && item.FirstURL ? [{ title: item.Text.split(' - ')[0].slice(0, 100), link: safeLink(item.FirstURL), displayLink: host(item.FirstURL), snippet: item.Text.slice(0, 300), source: 'DuckDuckGo' }] : []) : []
-    results = rankResults(relevantResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query), query).slice(0, 40)
+    const curatedResults = rankResults(relevantResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query), query).slice(0, 40)
+    // These are direct hand-off links to major search engines, not fabricated
+    // API results. They remain available even when a provider requires a key.
+    const encodedQuery = encodeURIComponent(query)
+    const engineShortcuts: SearchResult[] = [
+      { title: `Search “${query}” with Google`, link: `https://www.google.com/search?q=${encodedQuery}`, displayLink: 'google.com', snippet: 'Open this query in Google Search.', source: 'Google Search' },
+      { title: `Search “${query}” with Bing`, link: `https://www.bing.com/search?q=${encodedQuery}`, displayLink: 'bing.com', snippet: 'Open this query in Microsoft Bing.', source: 'Bing Search' },
+      { title: `Search “${query}” with Brave`, link: `https://search.brave.com/search?q=${encodedQuery}`, displayLink: 'search.brave.com', snippet: 'Open this query in Brave Search.', source: 'Brave Search' },
+      { title: `Search “${query}” with DuckDuckGo`, link: `https://duckduckgo.com/?q=${encodedQuery}`, displayLink: 'duckduckgo.com', snippet: 'Open this query in DuckDuckGo.', source: 'DuckDuckGo' },
+      { title: `Search “${query}” with Yahoo`, link: `https://search.yahoo.com/search?p=${encodedQuery}`, displayLink: 'search.yahoo.com', snippet: 'Open this query in Yahoo Search.', source: 'Yahoo Search' },
+      { title: `Search “${query}” with Ecosia`, link: `https://www.ecosia.org/search?q=${encodedQuery}`, displayLink: 'ecosia.org', snippet: 'Open this query in Ecosia.', source: 'Ecosia' },
+      { title: `Search “${query}” with Startpage`, link: `https://www.startpage.com/sp/search?query=${encodedQuery}`, displayLink: 'startpage.com', snippet: 'Open this query in Startpage.', source: 'Startpage' },
+      { title: `Search “${query}” with Yandex`, link: `https://yandex.com/search/?text=${encodedQuery}`, displayLink: 'yandex.com', snippet: 'Open this query in Yandex Search.', source: 'Yandex' },
+      { title: `Search “${query}” with Qwant`, link: `https://www.qwant.com/?q=${encodedQuery}`, displayLink: 'qwant.com', snippet: 'Open this query in Qwant.', source: 'Qwant' },
+    ]
+    results = [...curatedResults, ...engineShortcuts]
     const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
     answer = overviewText
       ? overviewText.slice(0, 900)
