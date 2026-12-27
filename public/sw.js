@@ -2,10 +2,6 @@ const CACHE_NAME = 'lumonexa-shell-v15'
 const CORE_ROUTES = ['/', '/games', '/games/engine', '/games/racing', '/search']
 const APP_SHELL = [...CORE_ROUTES, '/downloads', '/manifest.json', '/icon.svg', '/icon-192.png', '/icon-512.png']
 const CACHEABLE_PREFIXES = ['/_next/static/', '/images/', '/games/assets/']
-const isSameOrigin = (value) => {
-  try { return new URL(value, self.location.origin).origin === self.location.origin } catch { return false }
-}
-
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME)
@@ -23,7 +19,7 @@ self.addEventListener('install', (event) => {
     for (const html of pageHtml) {
       const candidates = [
         ...[...html.matchAll(/(?:src|href)=[\"']([^\"']+)[\"']/g)].map((match) => match[1]),
-        ...[...html.matchAll(/\/_next\/static\/([^\"'\\s<>]+)/g)].map((match) => '/_next/static/' + match[1]),
+        ...[...html.matchAll(/\/_next\/static\/([^\"'\s<>]+)/g)].map((match) => '/_next/static/' + match[1]),
       ]
       for (const candidate of candidates) {
         try {
