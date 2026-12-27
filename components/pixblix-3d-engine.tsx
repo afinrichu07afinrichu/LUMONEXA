@@ -96,7 +96,7 @@ export default function Pixblix3DEngine(){
         d.obstacles=d.obstacles.filter(o=>o.z<4)
         for(const o of d.obstacles){
           draw(vp,o.lane*2.4,.72,o.z,1.25,1.45,1.25,[o.color[0],o.color[1],o.color[2],1])
-          if(Math.abs(o.z-1.5)<1.05&&o.lane===d.lane){d.alive=false;setPlaying(false);setStatus('Run finished. Start again to beat your distance.');setBest(v=>{const next=Math.max(v,Math.floor(d.distance));try{window.localStorage.setItem('pixblix-neon-high-score',String(next))}catch{}return next});break}
+          if(Math.abs(o.z-1.5)<1.05&&o.lane===d.lane){d.alive=false;setPlaying(false);setStatus('Run finished. Start again to beat your distance.');setBest(v=>{const next=Math.max(v,Math.floor(d.distance));try{window.localStorage.setItem('lumonexa-neon-high-score',String(next))}catch{}return next});break}
         }
         draw(vp,d.lane*2.4,.58,1.5,1.35,.72,2.1,[.05,.78,.96,1])
         draw(vp,d.lane*2.4,.99,1.35,.86,.16,1.05,[.62,.96,1,1])
@@ -119,7 +119,7 @@ export default function Pixblix3DEngine(){
   },[start,steer])
 
   return <main className="app-shell" style={{minHeight:'100dvh'}}>
-    <header className="site-header"><a className="nav-link" href="/games">← Games</a><strong>PIXBLIX · WEBGL ENGINE</strong><a className="nav-link" href="/">Home</a></header>
+    <header className="site-header"><a className="nav-link" href="/games">← Games</a><strong>LUMONEXA · WEBGL ENGINE</strong><a className="nav-link" href="/">Home</a></header>
     <section style={{width:'min(100% - 28px,980px)',margin:'32px auto 70px',position:'relative',zIndex:1}}>
       <p style={{color:'#00f0ff',fontSize:11,letterSpacing:'.16em'}}>3D ENGINE FOUNDATION · PROTOTYPE 01</p>
       <h1 style={{fontSize:'clamp(28px,6vw,48px)',lineHeight:1.08,margin:'8px 0'}}>Neon Highway 3D</h1>
