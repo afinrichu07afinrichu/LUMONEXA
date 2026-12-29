@@ -17,7 +17,16 @@ const xml = async (url: string): Promise<string> => {
   } catch { return '' }
 }
 const safeLink = (url: unknown, fallback = '') => typeof url === 'string' && /^https?:\/\//i.test(url) ? url : fallback
-const plainText = (html: string) => html.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => (() => { const code = Number(n); return code >= 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : '' })()).trim()
+const plainText = (value: unknown): string => {
+  const toText = (input: unknown): string => {
+    if (typeof input === 'string') return input
+    if (typeof input === 'number' || typeof input === 'boolean') return String(input)
+    if (Array.isArray(input)) return input.map(toText).filter(Boolean).join(' ')
+    if (input && typeof input === 'object') return Object.values(input as Record<string, unknown>).map(toText).filter(Boolean).join(' ')
+    return ''
+  }
+  return toText(value).replace(/<!\\[CDATA\\[|\\]\\]>/g, '').replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\\d+);/g, (_, n) => (() => { const code = Number(n); return code >= 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : '' })()).trim()
+}
 const host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' } }
 const rssItems = (body: string, source: string): SearchResult[] => {
   const items = body.match(/<item\b[\s\S]*?<\/item>/gi) || []
