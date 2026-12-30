@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import LumonexaGames from '@/components/pixblix-games'
+import GamePerformanceMonitor from '@/components/game-performance-monitor'
 import '@/app/games/games.css'
 
 export const metadata: Metadata = {
@@ -19,5 +20,6 @@ export default function GamesPage(){
       <a href="/games/racing">PLAY RACING →</a>
     </div>
     <LumonexaGames/>
+    <GamePerformanceMonitor/>
   </>
 }
