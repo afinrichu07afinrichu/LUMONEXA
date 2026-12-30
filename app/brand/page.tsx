@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { LUMONEXA_BRAND } from '@/lib/brand'
 
 export const metadata = {
-  title: 'Lumonexa Brand | Product family and standards',
-  description: 'The official parent-brand identity and product naming standards for Lumonexa.',
+  title: 'Lumonexa Brand | Official Parent Brand and Standards',
+  description: 'Explore the official Lumonexa parent brand, product naming rules, visual identity and ecosystem standards.',
+  alternates: { canonical: '/brand' },
 }
 
 export default function BrandPage() {
