@@ -7,17 +7,16 @@ import ServiceWorkerRegister from '@/components/service-worker-register'
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
-const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-const metadataBase = new URL(deploymentHost ? `https://${deploymentHost}` : 'http://localhost:3000')
+const metadataBase = new URL('https://lumonexa.vercel.app')
 
 export const metadata: Metadata = {
   metadataBase,
-  applicationName: 'Pixblix',
-  title: { default: 'Pixblix — Search the digital world', template: '%s | Pixblix' },
-  description: 'Search and explore the digital world with Pixblix. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
-  keywords: ['Pixblix', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
+  applicationName: 'Lumonexa',
+  title: { default: 'Lumonexa — Search the digital world', template: '%s | Lumonexa' },
+  description: 'Search and explore the digital world with Lumonexa. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
+  keywords: ['Lumonexa', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
-  alternates: metadataBase ? { canonical: '/' } : undefined,
+  alternates: { canonical: '/' },
   robots: {
     index: true,
     follow: true,
@@ -29,20 +28,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Pixblix',
-    title: 'Pixblix — Search the digital world',
-    description: 'Search and explore technology, science, news, images, videos, and useful websites with Pixblix.',
-    url: metadataBase ? '/' : undefined,
-    images: [{ url: '/pixblix-og.png', width: 1200, height: 630, alt: 'Pixblix digital-world search and discovery' }],
+    siteName: 'Lumonexa',
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore technology, science, news, images, videos, and useful websites with Lumonexa.',
+    url: '/',
+    images: [{ url: '/pixblix-og.png', width: 1200, height: 630, alt: 'Lumonexa digital-world search and discovery' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pixblix — Search the digital world',
-    description: 'Search and explore the digital world with Pixblix.',
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore the digital world with Lumonexa.',
     images: ['/pixblix-og.png'],
   },
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Pixblix' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Lumonexa' },
   formatDetection: { telephone: false },
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }
