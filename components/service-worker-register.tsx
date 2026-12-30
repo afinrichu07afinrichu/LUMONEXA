@@ -18,7 +18,7 @@ export default function ServiceWorkerRegister() {
           await registration.update().catch(() => undefined)
         }
       } catch (error) {
-        console.error('Pixblix service worker registration failed:', error)
+        console.error('Lumonexa service worker registration failed:', error)
       }
     }
 

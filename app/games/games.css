@@ -87,3 +87,12 @@
 .racing-feature div{display:grid;gap:5px}.racing-feature span{color:#7eeaff;font-size:9px;letter-spacing:.12em}.racing-feature strong{font-size:16px}.racing-feature small{color:var(--muted-foreground);font-size:11px}
 .racing-feature a{flex-shrink:0;padding:12px 15px;border-radius:10px;background:linear-gradient(100deg,#087eaa,#5544a9);color:white;text-decoration:none;font-size:11px;font-weight:850}
 @media(max-width:480px){.racing-wrap{margin-top:24px}.racing-canvas{min-height:340px;height:54vh}.racing-feature{align-items:flex-start;flex-direction:column}.racing-feature a{width:100%;text-align:center}.racing-controls button{font-size:11px}}
+
+/* In-game browser performance diagnostics */
+.game-performance{width:min(100% - 32px,1160px);margin:0 auto 48px;padding:14px;border:1px solid rgba(95,225,255,.22);border-radius:16px;background:rgba(10,18,40,.72)}
+.game-performance-toggle{min-height:42px;padding:0 14px;border:1px solid rgba(95,225,255,.35);border-radius:10px;background:rgba(16,190,220,.08);color:var(--foreground);font-weight:650}
+.game-performance-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.game-performance-panel>div{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.game-performance-panel span{color:var(--muted-foreground);font-size:11px}
+.game-performance-panel strong{font-size:20px;font-variant-numeric:tabular-nums}
+.game-performance-panel p{grid-column:1/-1;margin:0;color:var(--muted-foreground);font-size:12px;line-height:1.6}

@@ -3,21 +3,24 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import ServiceWorkerRegister from '@/components/service-worker-register'
+import LumonexaBrandFooter from '@/components/lumonexa-brand-footer'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
-const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-const metadataBase = new URL(deploymentHost ? `https://${deploymentHost}` : 'http://localhost:3000')
+const productionHost = 'lumonexa.vercel.app'
+const metadataBase = new URL(`https://${productionHost}`)
 
 export const metadata: Metadata = {
   metadataBase,
-  applicationName: 'Pixblix',
-  title: { default: 'Pixblix — Search the digital world', template: '%s | Pixblix' },
-  description: 'Search and explore the digital world with Pixblix. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
-  keywords: ['Pixblix', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
+  applicationName: 'Lumonexa',
+  title: { default: 'Lumonexa — Search the digital world', template: '%s | Lumonexa' },
+  description: 'Search and explore the digital world with Lumonexa. Discover technology, science, news, images, videos, and useful websites from one clear starting point.',
+  keywords: ['Lumonexa', 'digital search', 'web search', 'technology news', 'science', 'web discovery'],
   category: 'technology',
-  alternates: metadataBase ? { canonical: '/' } : undefined,
+  alternates: {
+    canonical: '/',
+  },
   robots: {
     index: true,
     follow: true,
@@ -29,20 +32,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Pixblix',
-    title: 'Pixblix — Search the digital world',
-    description: 'Search and explore technology, science, news, images, videos, and useful websites with Pixblix.',
-    url: metadataBase ? '/' : undefined,
-    images: [{ url: '/pixblix-og.png', width: 1200, height: 630, alt: 'Pixblix digital-world search and discovery' }],
+    siteName: 'Lumonexa',
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore technology, science, news, images, videos, and useful websites with Lumonexa.',
+    images: [{ url: '/icon-512.png', width: 1200, height: 630, alt: 'Lumonexa digital-world search and discovery' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pixblix — Search the digital world',
-    description: 'Search and explore the digital world with Pixblix.',
-    images: ['/pixblix-og.png'],
+    title: 'Lumonexa — Search the digital world',
+    description: 'Search and explore the digital world with Lumonexa.',
+    images: ['/icon-512.png'],
   },
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Pixblix' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Lumonexa' },
   formatDetection: { telephone: false },
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
 }
@@ -55,5 +57,5 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><body className="antialiased">{children}<ServiceWorkerRegister />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><body className="antialiased">{children}<LumonexaBrandFooter /><ServiceWorkerRegister />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }

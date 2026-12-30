@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import type { SearchTab, SearchResult } from '@/types/search'
+import { plainText } from '@/lib/search/text.mjs'
 
 const allowedTypes = new Set<SearchTab>(['web', 'app', 'image', 'news', 'video', 'place'])
-const headers = { 'User-Agent': 'Pixblix/1.0 (public multi-source search)' }
+const headers = { 'User-Agent': 'Lumonexa/1.0 (public multi-source search)' }
 const json = async <T,>(url: string): Promise<T | null> => {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(9000), headers, next: { revalidate: 300 } })
@@ -17,7 +18,6 @@ const xml = async (url: string): Promise<string> => {
   } catch { return '' }
 }
 const safeLink = (url: unknown, fallback = '') => typeof url === 'string' && /^https?:\/\//i.test(url) ? url : fallback
-const plainText = (html: string) => html.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => (() => { const code = Number(n); return code >= 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : '' })()).trim()
 const host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' } }
 const rssItems = (body: string, source: string): SearchResult[] => {
   const items = body.match(/<item\b[\s\S]*?<\/item>/gi) || []
@@ -47,6 +47,17 @@ const normalizeLink = (value: string) => {
   } catch { return value }
 }
 const unique = (items: SearchResult[]) => items.filter((item, index) => item.link && items.findIndex((other) => normalizeLink(other.link) === normalizeLink(item.link)) === index)
+const relevantResults = (items: SearchResult[], query: string) => {
+  const stopWords = new Set(['a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'in', 'is', 'it', 'of', 'on', 'or', 'the', 'to', 'what', 'when', 'where', 'which', 'who', 'why', 'with'])
+  const terms = query.toLowerCase().split(/\s+/).map((term) => term.replace(/[^\p{L}\p{N}]/gu, '')).filter((term) => term.length >= 2 && !stopWords.has(term))
+  if (!terms.length) return items
+  return items.filter((item) => {
+    const title = item.title.toLowerCase()
+    const searchable = `${title} ${item.snippet.toLowerCase()}`
+    const matches = terms.filter((term) => searchable.includes(term)).length
+    return title.includes(query.toLowerCase()) || matches >= Math.ceil(terms.length / 2)
+  })
+}
 const rankResults = (items: SearchResult[], query: string) => {
   const normalizedQuery = query.toLowerCase().trim()
   const terms = normalizedQuery.split(' ').filter((term) => term.length > 1)
@@ -293,9 +304,27 @@ export async function GET(request: NextRequest) {
     const excerpt = summary?.extract || duck?.AbstractText || ''
     const summaryResults = title && summary?.content_urls?.desktop?.page ? [{ title, link: safeLink(summary.content_urls.desktop.page), displayLink: 'en.wikipedia.org', snippet: excerpt.slice(0, 360), source: 'Wikipedia', image: safeLink(summary.originalimage?.source), thumbnail: safeLink(summary.thumbnail?.source) }] : []
     const related = Array.isArray(duck?.RelatedTopics) ? duck.RelatedTopics.flatMap((item) => item.Text && item.FirstURL ? [{ title: item.Text.split(' - ')[0].slice(0, 100), link: safeLink(item.FirstURL), displayLink: host(item.FirstURL), snippet: item.Text.slice(0, 300), source: 'DuckDuckGo' }] : []) : []
-    results = rankResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query).slice(0, 40)
-    answer = excerpt ? excerpt.slice(0, 900) : results.length ? `Found public references across ${new Set(results.map((item) => item.source).filter(Boolean)).size} source collections for “${query}”. Open a result to read the original source.` : `No matching public reference was found for “${query}”. Try a shorter or more specific search.`
-    answerSource = safeLink(summary?.content_urls?.desktop?.page || duck?.AbstractURL)
+    const curatedResults = rankResults(relevantResults(unique([...summaryResults, ...wikiResults, ...crossrefResults, ...openAlexResults, ...arxivResults, ...pubmedResults, ...bookResults, ...githubResults, ...stackResults, ...related]), query), query).slice(0, 40)
+    // These are direct hand-off links to major search engines, not fabricated
+    // API results. They remain available even when a provider requires a key.
+    const encodedQuery = encodeURIComponent(query)
+    const engineShortcuts: SearchResult[] = [
+      { title: `Search “${query}” with Google`, link: `https://www.google.com/search?q=${encodedQuery}`, displayLink: 'google.com', snippet: 'Open this query in Google Search.', source: 'Google Search' },
+      { title: `Search “${query}” with Bing`, link: `https://www.bing.com/search?q=${encodedQuery}`, displayLink: 'bing.com', snippet: 'Open this query in Microsoft Bing.', source: 'Bing Search' },
+      { title: `Search “${query}” with Brave`, link: `https://search.brave.com/search?q=${encodedQuery}`, displayLink: 'search.brave.com', snippet: 'Open this query in Brave Search.', source: 'Brave Search' },
+      { title: `Search “${query}” with DuckDuckGo`, link: `https://duckduckgo.com/?q=${encodedQuery}`, displayLink: 'duckduckgo.com', snippet: 'Open this query in DuckDuckGo.', source: 'DuckDuckGo' },
+      { title: `Search “${query}” with Yahoo`, link: `https://search.yahoo.com/search?p=${encodedQuery}`, displayLink: 'search.yahoo.com', snippet: 'Open this query in Yahoo Search.', source: 'Yahoo Search' },
+      { title: `Search “${query}” with Ecosia`, link: `https://www.ecosia.org/search?q=${encodedQuery}`, displayLink: 'ecosia.org', snippet: 'Open this query in Ecosia.', source: 'Ecosia' },
+      { title: `Search “${query}” with Startpage`, link: `https://www.startpage.com/sp/search?query=${encodedQuery}`, displayLink: 'startpage.com', snippet: 'Open this query in Startpage.', source: 'Startpage' },
+      { title: `Search “${query}” with Yandex`, link: `https://yandex.com/search/?text=${encodedQuery}`, displayLink: 'yandex.com', snippet: 'Open this query in Yandex Search.', source: 'Yandex' },
+      { title: `Search “${query}” with Qwant`, link: `https://www.qwant.com/?q=${encodedQuery}`, displayLink: 'qwant.com', snippet: 'Open this query in Qwant.', source: 'Qwant' },
+    ]
+    results = [...curatedResults, ...engineShortcuts]
+    const overviewText = excerpt || (rows[0]?.snippet ? plainText(rows[0].snippet) : '') || (duck?.RelatedTopics?.[0]?.Text ? plainText(duck.RelatedTopics[0].Text) : '')
+    answer = overviewText
+      ? overviewText.slice(0, 900)
+      : `Lumonexa could not find a reliable short definition for “${query}” in the connected reference sources. The results below may still contain useful matches; check the original publisher before relying on details.`
+    answerSource = safeLink(summary?.content_urls?.desktop?.page || (rows[0]?.pageid ? `https://en.wikipedia.org/?curid=${rows[0].pageid}` : '') || duck?.AbstractURL)
     total = String(results.length)
   }
 

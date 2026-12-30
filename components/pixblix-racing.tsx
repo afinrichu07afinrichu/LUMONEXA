@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 type Traffic = { lane:number; depth:number; speed:number; hue:number }
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v))
 
-export default function PixblixRacing(){
+export default function LumonexaRacing(){
   const canvasRef=useRef<HTMLCanvasElement>(null)
   const frameRef=useRef(0)
   const stateRef=useRef({lane:1,traffic:[] as Traffic[],distance:0,speed:0.62,alive:false,last:0,spawn:0})
@@ -130,7 +130,7 @@ export default function PixblixRacing(){
   useEffect(()=>{const id=window.setInterval(()=>setDistance(Math.floor(stateRef.current.distance)),180);return()=>window.clearInterval(id)},[])
 
   return <main className="app-shell racing-page">
-    <header className="site-header"><a className="nav-link" href="/games">← All games</a><strong>PIXBLIX RACING</strong><a className="nav-link" href="/">Home</a></header>
+    <header className="site-header"><a className="nav-link" href="/games">← All games</a><strong>LUMONEXA RACING</strong><a className="nav-link" href="/">Home</a></header>
     <section className="racing-wrap">
       <p className="games-kicker">OFFLINE ARCADE · SINGLE PLAYER</p>
       <h1>Ultimate Highway Racing</h1>

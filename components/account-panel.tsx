@@ -33,8 +33,8 @@ export function AccountPanel({ name, email, language }: { name: string; email: s
 
   return (
     <section className="account-card account-profile" aria-labelledby="account-title">
-      <div className="account-mark" aria-hidden="true">P</div>
-      <p className="account-eyebrow">PIXBLIX ACCOUNT</p>
+      <div className="account-mark" aria-hidden="true">L</div>
+      <p className="account-eyebrow">LUMONEXA ACCOUNT</p>
       <h1 id="account-title">{copy.profileTitle}</h1>
       <p className="account-description">{copy.accountReady}</p>
       <div className="profile-identity">
@@ -45,7 +45,7 @@ export function AccountPanel({ name, email, language }: { name: string; email: s
       <button className="account-submit account-signout" type="button" onClick={handleSignOut} disabled={loading}>
         {loading ? copy.pleaseWait : copy.signOut}
       </button>
-      <Link className="account-back" href="/">{copy.backToPixblix}</Link>
+      <Link className="account-back" href="/">{copy.backToLumonexa}</Link>
     </section>
   )
 }

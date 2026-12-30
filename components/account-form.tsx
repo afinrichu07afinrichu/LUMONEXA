@@ -42,8 +42,8 @@ export function AccountForm({ language }: { language: LanguageCode }) {
 
   return (
     <section className="account-card" aria-labelledby="account-title">
-      <div className="account-mark" aria-hidden="true">P</div>
-      <p className="account-eyebrow">PIXBLIX ACCOUNT</p>
+      <div className="account-mark" aria-hidden="true">L</div>
+      <p className="account-eyebrow">LUMONEXA ACCOUNT</p>
       <h1 id="account-title">{isSignUp ? copy.createTitle : copy.signInTitle}</h1>
       <p className="account-description">{copy.description}</p>
 

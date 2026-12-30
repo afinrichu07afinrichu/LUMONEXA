@@ -12,8 +12,8 @@ export function AccountAccess({ profile, onClick }: { profile: NeuralProfile | n
     <button
       type="button"
       className="account-access"
-      aria-label={name ? `Open Pixblix Neural ID for ${name}` : 'Open Pixblix Neural ID'}
-      title={name || 'Pixblix Neural ID'}
+      aria-label={name ? `Open Lumonexa Neural ID for ${name}` : 'Open Lumonexa Neural ID'}
+      title={name || 'Lumonexa Neural ID'}
       onClick={onClick}
     >
       {initials ? <span className={`account-avatar tone-${color}`} aria-hidden="true">{initials}</span> : <UserRound size={17} aria-hidden="true"/>}

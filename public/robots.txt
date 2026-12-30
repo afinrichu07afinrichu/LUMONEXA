@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /account/
+
+Sitemap: https://lumonexa.vercel.app/sitemap.xml
