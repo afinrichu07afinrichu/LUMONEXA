@@ -49,7 +49,7 @@ const normalizeLink = (value: string) => {
 const unique = (items: SearchResult[]) => items.filter((item, index) => item.link && items.findIndex((other) => normalizeLink(other.link) === normalizeLink(item.link)) === index)
 const relevantResults = (items: SearchResult[], query: string) => {
   const stopWords = new Set(['a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'in', 'is', 'it', 'of', 'on', 'or', 'the', 'to', 'what', 'when', 'where', 'which', 'who', 'why', 'with'])
-  const terms = query.toLowerCase().split(/\\s+/).map((term) => term.replace(/[^\\p{L}\\p{N}]/gu, '')).filter((term) => term.length >= 2 && !stopWords.has(term))
+  const terms = query.toLowerCase().split(/\s+/).map((term) => term.replace(/[^\p{L}\p{N}]/gu, '')).filter((term) => term.length >= 2 && !stopWords.has(term))
   if (!terms.length) return items
   return items.filter((item) => {
     const title = item.title.toLowerCase()
